@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.pytest_cache/
+
+# Enrollment secrets and runtime state — never commit these
+*.pem
+*.key
+device.json
+response.json
+*activation*
+secret.json
+chrome-host
+last-result.json
+approval.lock
+state/
+.duo-private-*
+
+# Decoded QR images and logs
+*.png
+*.jpg
+*.jpeg
+*.log
+.env*

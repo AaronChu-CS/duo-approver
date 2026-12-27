@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Local Duo Helper",
+  "version": "0.2.0",
+  "description": "Handle ordinary and numbered Duo pushes using your separately enrolled local device.",
+  "permissions": ["nativeMessaging"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "Local Duo: connection and approval status", "default_popup": "popup.html"},
+  "content_scripts": [{
+    "matches": ["https://*.duosecurity.com/frame/*"],
+    "js": ["content.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Local Duo Helper</title>
+  <style>
+    body { width: 310px; padding: 16px; font: 14px system-ui; color: #172434; }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    p { line-height: 1.5; }
+    button { padding: 8px 12px; cursor: pointer; }
+    small { display: block; margin-top: 14px; line-height: 1.5; color: #536172; }
+  </style>
+</head>
+<body>
+  <h1>Local Duo Helper</h1>
+  <p id="status" role="status">Checking the local connection…</p>
+  <p id="last"></p>
+  <button id="check" type="button">Check connection</button>
+  <small>This check never approves a login. For automatic approval, select your separate tablet device on a fresh Duo login page.</small>
+  <script src="popup.js"></script>
+</body>
+</html>
