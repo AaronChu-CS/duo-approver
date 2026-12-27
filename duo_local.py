@@ -354,7 +354,8 @@ def enroll(directory, qr=None):
                 for name in ('akey', 'pkey')):
             raise ClientError('Enrollment response was incomplete. Keep your iPhone as your working authenticator.')
         credentials = {'host': host, 'akey': result['akey'], 'pkey': result['pkey']}
-        with tempfile.NamedTemporaryFile(mode='w', dir=directory, delete=False) as staged:
+        with tempfile.NamedTemporaryFile(mode='w', dir=directory, prefix='.duo-private-',
+                                         delete=False) as staged:
             try:
                 json.dump(credentials, staged)
                 staged.close()

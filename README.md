@@ -28,7 +28,7 @@ tool for accounts **you own**, and comes with no guarantees.
 ## Requirements
 
 - macOS (the QR decoder and the Chrome native-messaging paths are macOS-specific).
-- Python 3 (standard library only — no pip packages).
+- Python 3.8+ (standard library only — no pip packages).
 - The `openssl` command-line tool.
 - Optional: Swift command-line tools, to decode an enrollment QR from a screenshot.
 - Optional: Google Chrome, for the automatic in-browser helper.
@@ -85,11 +85,12 @@ Start a login on your Duo-protected account and select the newly enrolled device
 for the push, then:
 
 ```sh
-python3 duo_local.py check          # how many requests are pending; approves nothing
-python3 duo_local.py run --once     # wait for and approve one request, then exit
+python3 duo_local.py check
+python3 duo_local.py run --once
 ```
 
-For Verified Push, `run` asks at a hidden prompt for the number shown in your
+`check` reports how many requests are pending and approves nothing. `run --once`
+waits for one request, approves it, then exits. For Verified Push, `run` asks at a hidden prompt for the number shown in your
 browser (leading zeroes preserved, spaces removed); the number is included in the
 signed approval. Confirm the browser actually finishes logging in — an API
 response alone is not proof.
@@ -106,13 +107,16 @@ running:
 5. Reload the extension, then start a fresh login and select the enrolled device.
 
 Chrome launches the local Python client when it sees a visible verification number
-or a recognized ordinary-push waiting screen (e.g. **Open Duo Mobile**) on an
-`https://*.duosecurity.com/frame/` page. Do **not** run `run` at the same time as
+or a recognized ordinary-push waiting screen (e.g. **Open Duo Mobile**) on a Duo
+`https://api-*.duosecurity.com/frame/` page (the extension is registered for
+`*.duosecurity.com/frame/` but only acts on Duo's `api-*` API hosts). Do **not** run `run` at the same time as
 the helper — a local file lock prevents two approvers sharing a state directory.
 
-The helper passes messages through Chrome native messaging to the local client. It
-does not save numbers, upload them anywhere, or read passwords; your enrollment key
-stays outside Chrome and this repository. It checks the browser host against the
+The helper passes messages through Chrome native messaging to the local client. The
+extension does not save numbers, send them to any other service, or read passwords —
+the displayed number is handed to the local client, which includes it in the signed
+approval sent to Duo (and nowhere else). Your enrollment key stays outside Chrome, and
+outside this repository when you use the default state directory. It checks the browser host against the
 enrolled Duo host, proceeds only when exactly one request is pending, validates
 number length, and never approves a numbered request without a number. It does not
 independently correlate the browser session to a transaction ID, so an ordinary
